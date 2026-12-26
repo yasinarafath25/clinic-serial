@@ -14,8 +14,8 @@
     {
       "binding": "DB",
       "database_name": "nst-clinic-db",
-      // Placeholder for local development; replaced with the real id when the remote database is created.
-      "database_id": "00000000-0000-0000-0000-000000000000"
+      // Cloudflare D1 database (created 2026-12-26).
+      "database_id": "dfb42889-2621-441a-8f33-bcda4fb917c8"
     }
   ],
   "vars": {
