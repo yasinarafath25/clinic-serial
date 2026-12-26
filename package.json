@@ -1,0 +1,34 @@
+{
+  "name": "nst-clinic-serial",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Clinic doctor serial (appointment queue) system — a Nine Star Technologies portfolio demo",
+  "scripts": {
+    "dev": "vite",
+    "dev:api": "wrangler dev --port 8790 --local",
+    "build": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.worker.json --noEmit && vite build",
+    "db:local": "wrangler d1 execute nst-clinic-db --local --file=db/schema.sql && wrangler d1 execute nst-clinic-db --local --file=db/seed.sql",
+    "db:remote": "wrangler d1 execute nst-clinic-db --remote --file=db/schema.sql && wrangler d1 execute nst-clinic-db --remote --file=db/seed.sql",
+    "test": "node --test tests/api.test.mjs",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "dependencies": {
+    "hono": "^4.13.28",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261223.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.6",
+    "wrangler": "^4.177.0"
+  }
+}

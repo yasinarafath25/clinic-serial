@@ -1,0 +1,26 @@
+{
+  // One Worker serves the API (/api/*) and the built React site (dist/).
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "nst-clinic-serial",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "nst-clinic-db",
+      // Placeholder for local development; replaced with the real id when the remote database is created.
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ],
+  "vars": {
+    // "1" = portfolio demo: fills each day with sample patients so the queue always looks alive.
+    "DEMO_MODE": "1"
+  },
+  "observability": { "enabled": true }
+}
